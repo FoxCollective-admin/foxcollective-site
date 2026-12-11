@@ -25,13 +25,13 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Live Sales Host",
-  "description": "<p>The Fox Collective is a live e-commerce company in Chicago. Live sales hosts go live to buyers across the country, chat with viewers and sell items one after another on camera, backed by a two-person crew.</p><p>Paid training. Part-time or full-time. Open shifts include mornings, early afternoons, late nights after 11:30 PM (premium pay) and weekends. No sales or camera experience needed. Apply with a short form and a 60-second video.</p>",
+  "description": "<p>The Fox Collective is a live e-commerce company in Chicago. Live sales hosts go live to buyers across the country, chat with viewers and sell items one after another on camera, backed by a two-person crew.</p><p>Paid training. Part-time or full-time. Open shifts include mornings, early afternoons, late nights after 10:30 PM (premium pay) and weekends. No sales or camera experience needed. Apply with a short form and a 60-second video.</p>",
   "datePosted": "2026-11-23",
   "validThrough": "2026-12-31T23:59",
   "employmentType": ["PART_TIME", "FULL_TIME"],
   "hiringOrganization": { "@type": "Organization", "name": "The Fox Collective", "sameAs": "https://foxcollective.org", "logo": "https://foxcollective.org/img/favicon-192.png" },
   "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US" } },
-  "baseSalary": { "@type": "MonetaryAmount", "currency": "USD", "value": { "@type": "QuantitativeValue", "minValue": 25, "maxValue": 30, "unitText": "HOUR" } },
+  "baseSalary": { "@type": "MonetaryAmount", "currency": "USD", "value": { "@type": "QuantitativeValue", "minValue": 25, "maxValue": 33, "unitText": "HOUR" } },
   "directApply": true
 }
 </script>
@@ -65,7 +65,7 @@
     <div>
       <p class="kicker">Chicago, we're hiring live sales hosts</p>
       <h1>Get paid to sell live on camera.</h1>
-      <p class="pay">$25 to $30 an hour + commission</p>
+      <p class="pay">$25 to $33 an hour + commission</p>
       <p class="lead">Paid training. $1,000 sign-on bonus (<a class="tlink" href="#bonus-terms" id="terms-open">terms</a>). No experience selling on camera needed.</p>
       <a class="btn wide-m js-apply" href="https://forms.gle/vSBqqxojdruhanJj9">Apply in 5 minutes</a>
       <p class="mute small after">First step is a 60-second video. No resume needed.</p>
@@ -84,7 +84,7 @@
     <details class="about">
       <summary>About the position</summary>
       <ul class="dots">
-        <li><b>Pay:</b> $25 to $30 an hour plus commission. Late nights come with premium pay.</li>
+        <li><b>Pay:</b> $25 to $33 an hour plus commission. Late nights come with premium pay.</li>
         <li><b>Sign-on bonus:</b> $1,000.
           <details class="terms" id="bonus-terms">
             <summary>Sign-on bonus terms</summary>
@@ -96,7 +96,7 @@
         <li><b>All hosts are W-2 employees.</b></li>
         <li><b>Role:</b> live sales host. You go live to buyers across the country and sell on camera. Selling is the job: you move shoes, one after another, and turn viewers into buyers.</li>
         <li><b>On a show:</b> keep the chat fun and fast, answer comments on the spot, and make every show worth watching. A crew of two backs you up so you can focus on entertaining the audience and closing the sale.</li>
-        <li><b>Open shifts:</b> mornings, early afternoons (before 3 PM), late nights (after 11:30 PM, premium pay) and weekends.</li>
+        <li><b>Open shifts:</b> mornings, early afternoons (before 3 PM), late nights (after 10:30 PM, premium pay) and weekends.</li>
         <li>You need to be 18 or older. Our studio is in Jefferson Park, near the Blue Line and Metra.</li>
         <li>Bonus and commission details are shared in your offer.</li>
       </ul>
@@ -127,7 +127,7 @@
           <label class="opt"><input type="checkbox" name="availability" value="Mornings"> Mornings</label>
           <label class="opt"><input type="checkbox" name="availability" value="Afternoons"> Afternoons</label>
           <label class="opt"><input type="checkbox" name="availability" value="Evenings"> Evenings</label>
-          <label class="opt urgent"><input type="checkbox" name="availability" value="Late nights"> Late nights (after 11:30 PM) <b class="tag">Urgent: premium pay</b></label>
+          <label class="opt urgent"><input type="checkbox" name="availability" value="Late nights"> Late nights (after 10:30 PM) <b class="tag">Urgent: premium pay</b></label>
         </fieldset>
 
         <fieldset class="fld" data-f="commute">
@@ -231,7 +231,7 @@
 </main>
 
 <div class="sticky" id="sticky" role="region" aria-label="Apply"><div class="inner">
-  <small><b>$25 to $30/hr + commission</b><br>60-second video to apply</small>
+  <small><b>$25 to $33/hr + commission</b><br>60-second video to apply</small>
   <a class="btn js-apply" href="https://forms.gle/vSBqqxojdruhanJj9">Apply</a>
 </div></div>
 
@@ -267,7 +267,7 @@
   var btn = document.getElementById("share-btn"), note = document.getElementById("share-note");
   if (!btn) return;
   var url = "https://foxcollective.org/careers.html?src=ref";
-  var text = "The Fox Collective in Chicago is hiring live sales hosts: $25 to $30 an hour plus commission. Apply with a 60-second video.";
+  var text = "The Fox Collective in Chicago is hiring live sales hosts: $25 to $33 an hour plus commission. Apply with a 60-second video.";
   function say(m) { note.textContent = m; note.hidden = false; }
   btn.addEventListener("click", function () {
     if (navigator.share) {
