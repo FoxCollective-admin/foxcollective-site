@@ -16,7 +16,7 @@
  * Set up: see DEPLOY.md (run setup() once, then Deploy > New deployment > Web app).
  */
 
-var SITE_ORIGINS = ['https://foxcollective.org', 'https://www.foxcollective.org'];
+var SITE_ORIGINS = ['https://foxcollective.org', 'https://www.foxcollective.org', 'https://careers.foxcollective.org'];
 var MAX_BYTES = 300 * 1024 * 1024;          // 300 MB
 var MAX_STARTS_PER_DAY = 300;               // a ceiling, so nobody can open endless upload sessions
 var PENDING_SECONDS = 21600;                // 6 hours: the longest the cache keeps a started application
