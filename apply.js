@@ -71,7 +71,7 @@
     if (d.name.split(" ").filter(Boolean).length < 2) e.name = "Enter your first and last name.";
     if (d.phone.replace(/\D/g, "").length < 10) e.phone = "Enter a phone number with area code.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) e.email = "Enter a valid email address.";
-    if (!file) e.video = "Add your 60-second video.";
+    if (!file) { /* the video is optional for the first step */ }
     else if (!isVideo(file)) e.video = "That file is not a video. Choose an MP4 or MOV.";
     else if (file.size > MAX_BYTES) e.video = "That video is " + size(file.size) + ". The limit is 300 MB. Try a shorter take or a lower camera quality.";
     else if (file.size < 1) e.video = "That file is empty. Choose your video again.";
@@ -226,18 +226,20 @@
     busy = true; lock(true);
     $("a-fail").hidden = true; $("a-submit").hidden = true; $("a-prog").hidden = false;
     progress("Getting ready", 0, 0);
-    var meta = { name: file.name, type: file.type || "video/mp4", size: file.size };
+    var meta = file ? { name: file.name, type: file.type || "video/mp4", size: file.size } : null;
     var started = session ? Promise.resolve(session) : call({ action: "start", fields: d, file: meta, origin: location.origin, page: location.href.split("#")[0] });
     started.then(function (s) {
+      if (s && s.ok && s.done) return "done";            /* no video: the answers are already saved */
       if (!s || !s.ok || !s.uploadUrl) {
         var e = new Error((s && s.error) || "start"); e.user = s && s.error; e.fields = s && s.fields; throw e;
       }
       session = s;
-      return upload(s.uploadUrl, file, function (done, total) { progress("Uploading your video", done, total); });
-    }).then(function (id) {
-      progress("Finishing up", file.size, file.size);
-      return call({ action: "finish", token: session.token, fileId: id });
+      return upload(s.uploadUrl, file, function (done, total) { progress("Uploading your video", done, total); }).then(function (id) {
+        progress("Finishing up", file.size, file.size);
+        return call({ action: "finish", token: session.token, fileId: id });
+      });
     }).then(function (r) {
+      if (r === "done") r = { ok: true };
       if (!r || !r.ok) { var e = new Error((r && r.error) || "finish"); e.user = r && r.error; throw e; }
       $("apply-form-wrap").hidden = true;
       $("apply-done").hidden = false;

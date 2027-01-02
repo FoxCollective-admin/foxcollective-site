@@ -93,12 +93,15 @@ function start_(body) {
   if (d.phone.replace(/\D/g, '').length < 10) bad.phone = 'Enter a phone number with area code.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) bad.email = 'Enter a valid email address.';
 
+  // The video is optional for the first step: with no file, the answers are saved straight away.
+  var hasFile = !!(file && (file.name || Number(file.size) > 0));
   var fileName = clean_(file.name, 120) || 'video.mp4';
   var mime = clean_(file.type, 60).toLowerCase();
   var size = Number(file.size) || 0;
   var ext = (fileName.match(/\.([A-Za-z0-9]{2,5})$/) || ['', 'mp4'])[1].toLowerCase();
   var videoExt = ['mp4', 'mov', 'm4v', 'webm', '3gp', '3g2', 'avi', 'mkv', 'mpg', 'mpeg', 'wmv', 'hevc'].indexOf(ext) >= 0;
-  if (!(mime.indexOf('video/') === 0 || (!mime && videoExt))) bad.video = 'That file is not a video. Choose an MP4 or MOV.';
+  if (!hasFile) { /* no video sent */ }
+  else if (!(mime.indexOf('video/') === 0 || (!mime && videoExt))) bad.video = 'That file is not a video. Choose an MP4 or MOV.';
   else if (size < 1) bad.video = 'That file is empty. Choose your video again.';
   else if (size > MAX_BYTES) bad.video = 'That video is over the 300 MB limit. Try a shorter take.';
   if (Object.keys(bad).length) return { ok: false, error: 'Some answers need fixing.', fields: bad };
@@ -108,6 +111,19 @@ function start_(body) {
   var props = PropertiesService.getScriptProperties();
   var folderId = props.getProperty('FOLDER_ID');
   if (!folderId || !props.getProperty('SHEET_ID')) throw new Error('setup() has not been run');
+
+  if (!hasFile) {
+    var lock0 = LockService.getScriptLock();
+    lock0.waitLock(20000);
+    try {
+      var sheet0 = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheets()[0];
+      sheet0.appendRow([new Date(), text_(d.referrer), d.availability.join(', '), d.commute, d.adult,
+                        text_(d.name), text_(d.phone), text_(d.email), 'No video yet', '', '', text_(d.page)]);
+    } finally {
+      lock0.releaseLock();
+    }
+    return { ok: true, done: true };
+  }
 
   var token = Utilities.getUuid();
   var pendingName = 'UPLOADING ' + token + '.' + ext;

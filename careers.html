@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Careers | The Fox Collective</title>
-<meta name="description" content="Live sales host, Chicago. $25 to $40 an hour plus commission, paid training, W-2. Apply with a 60-second video.">
+<meta name="description" content="Live sales host, Chicago. $25 to $40 an hour plus commission, paid training, W-2. Apply in 5 minutes.">
 <link rel="canonical" href="https://careers.foxcollective.org/careers.html">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Fox Collective">
 <meta property="og:title" content="Careers | The Fox Collective">
-<meta property="og:description" content="Live sales host, Chicago. $25 to $40 an hour plus commission, paid training, W-2. Apply with a 60-second video.">
+<meta property="og:description" content="Live sales host, Chicago. $25 to $40 an hour plus commission, paid training, W-2. Apply in 5 minutes.">
 <meta property="og:url" content="https://careers.foxcollective.org/careers.html">
 <meta property="og:image" content="https://careers.foxcollective.org/img/og-hosts.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,7 +69,7 @@
       <p class="lead">Paid training. No experience selling on camera needed.</p>
       <p class="facts">W-2 employee &middot; Part-time or full-time &middot; Jefferson Park, near the Blue Line</p>
       <a class="btn wide-m js-apply" href="https://forms.gle/vSBqqxojdruhanJj9">Apply in 5 minutes</a>
-      <p class="mute small after">First step is a 60-second video. No resume needed.</p>
+      <p class="mute small after">Quick form. Add a 60-second video to move to the front. No resume needed.</p>
       <p class="mute small after">Want to see us in action? <a class="tlink" href="https://www.whatnot.com/user/thefoxcollective" rel="noopener">Watch us live on Whatnot</a> @TheFoxCollective.</p>
     </div>
     <!-- Video slot. To use the real video: replace this div with
@@ -107,7 +107,7 @@
       <div class="mark">THE FOX <span>COLLECTIVE</span></div>
       <div id="apply-form-wrap">
       <h2 id="apply-title" tabindex="-1">Live Sales Representative, first step</h2>
-      <p class="intro">Thanks for your interest in The Fox Collective, a live e-commerce company in Chicago. This takes about 5 minutes: a few quick questions and a 60-second video. If it's a fit, the next step is a video call with the team.</p>
+      <p class="intro">Thanks for your interest in The Fox Collective, a live e-commerce company in Chicago. This takes about 5 minutes: a few quick questions, and an optional 60-second video that puts you at the front of the line. If it's a fit, the next step is a video call with the team.</p>
       <p class="req"><b>*</b> Required</p>
       <form id="apply-form" novalidate>
         <fieldset class="fld" data-f="availability">
@@ -157,7 +157,7 @@
         </div>
 
         <div class="fld" data-f="video">
-          <label for="a-video">Your 60-second video <span class="star">*</span></label>
+          <label for="a-video">Your 60-second video <span class="hint-inline">(optional, but it puts you first in line)</span></label>
           <p class="hint">Record 60 seconds on your phone, selfie style, no script. In it:</p>
           <ol class="vlist">
             <li>Who you are and where you work now (about 10 seconds).</li>
@@ -196,8 +196,8 @@
       <div class="done" id="apply-done" hidden>
         <div class="tick" aria-hidden="true">&#10003;</div>
         <h2 id="done-title" tabindex="-1">Application received.</h2>
-        <p>Thanks, <span id="done-name"></span>. Your answers and your video are in.</p>
-        <div class="next"><b>What happens next</b><br>Our team watches every video. If it's a fit, we reach out by phone or email to set up a video call.</div>
+        <p>Thanks, <span id="done-name"></span>. Your application is in.</p>
+        <div class="next"><b>What happens next</b><br>Our team reviews every application, and videos first. If it's a fit, we reach out by phone or email to set up a video call.</div>
         <div class="refer">
           <b>Know someone who'd be great at this?</b>
           <p>If you know someone outgoing, quick on their feet, funny and loves talking to people, we'd love for them to apply.</p>
@@ -214,14 +214,14 @@
   <div class="wrap narrow">
     <h2>Questions</h2>
     <details><summary>Do I need sales or camera experience?</summary><p>No. Personality matters most. We train you and pay you while you learn.</p></details>
-    <details><summary>Why a video and not a resume?</summary><p>The job is being yourself on camera, so a short video tells us more than a resume can. One take is fine.</p></details>
+    <details><summary>Why a video and not a resume?</summary><p>The job is being yourself on camera, so a short video tells us more than a resume can. It is optional, but applications with a video are reviewed first. One take is fine.</p></details>
     <details><summary>Who can apply?</summary><p>Anyone 18 or older who can get to Jefferson Park.</p></details>
   </div>
 </section>
 </main>
 
 <div class="sticky" id="sticky" role="region" aria-label="Apply"><div class="inner">
-  <small><b>$25 to $40/hr + commission</b><br>60-second video to apply</small>
+  <small><b>$25 to $40/hr + commission</b><br>Apply in 5 minutes</small>
   <a class="btn js-apply" href="https://forms.gle/vSBqqxojdruhanJj9">Apply</a>
 </div></div>
 
@@ -244,7 +244,7 @@
   var btn = document.getElementById("share-btn"), note = document.getElementById("share-note");
   if (!btn) return;
   var url = "https://careers.foxcollective.org/careers.html?src=ref";
-  var text = "The Fox Collective in Chicago is hiring live sales hosts: $25 to $40 an hour plus commission. Apply with a 60-second video.";
+  var text = "The Fox Collective in Chicago is hiring live sales hosts: $25 to $40 an hour plus commission. Apply in 5 minutes.";
   function say(m) { note.textContent = m; note.hidden = false; }
   btn.addEventListener("click", function () {
     if (navigator.share) {
