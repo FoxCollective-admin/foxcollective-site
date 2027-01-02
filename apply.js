@@ -51,7 +51,7 @@
 
   function read() {
     return {
-      referrer: noref.checked ? "No one" : ref.value.trim().replace(/\s+/g, " "),
+      referrer: (noref.checked || !ref.value.trim()) ? "No one" : ref.value.trim().replace(/\s+/g, " "),
       availability: Array.prototype.map.call(form.querySelectorAll('input[name="availability"]:checked'), function (c) { return c.value; }),
       commute: radio("commute"),
       adult: radio("adult"),
@@ -64,7 +64,7 @@
   /* The same rules run again on the server (Code.gs). */
   function validate(d) {
     var e = {};
-    if (!noref.checked && d.referrer.split(" ").filter(Boolean).length < 2) e.referrer = "Enter their first and last name, or tick No one referred me.";
+    if (d.referrer !== "No one" && d.referrer.split(" ").filter(Boolean).length < 2) e.referrer = "Enter their first and last name, or leave this blank.";
     if (!d.availability.length) e.availability = "Pick at least one time slot.";
     if (!d.commute) e.commute = "Choose Yes or No.";
     if (!d.adult) e.adult = "Choose Yes or No.";

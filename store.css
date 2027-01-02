@@ -270,3 +270,9 @@ details.terms { border:0; margin-top:6px; }
 details.terms summary { padding:2px 0; font-size:.85rem; font-weight:600; cursor:pointer; text-decoration:underline; color:var(--mute); }
 details.terms p { font-size:.85rem; padding:6px 0 4px; }
 a.tlink { text-decoration:underline; }
+
+/* Careers: this page is for applicants, so hide the shoe-store shell (banner, search, shop links) */
+body[data-page=careers] .s-strip, body[data-page=careers] .s-search, body[data-page=careers] .s-nav { display:none; }
+body[data-page=careers] .s-foot .cols > div:nth-child(2) { display:none; }
+body[data-page=careers] .facts { font-weight:600; margin:0 0 18px; color:var(--ink,#111); }
+body[data-page=careers] .hint-inline { font-weight:400; color:var(--mute,#666); }
